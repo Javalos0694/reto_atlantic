@@ -1,0 +1,11 @@
+C:\Users\ASUS\Desktop\Proyectos\reto_atlantic\src\building-blocks\BuildingBlocks.Shared\bin\Debug\net8.0\BuildingBlocks.Shared.deps.json
+C:\Users\ASUS\Desktop\Proyectos\reto_atlantic\src\building-blocks\BuildingBlocks.Shared\bin\Debug\net8.0\BuildingBlocks.Shared.dll
+C:\Users\ASUS\Desktop\Proyectos\reto_atlantic\src\building-blocks\BuildingBlocks.Shared\bin\Debug\net8.0\BuildingBlocks.Shared.pdb
+C:\Users\ASUS\Desktop\Proyectos\reto_atlantic\src\building-blocks\BuildingBlocks.Shared\obj\Debug\net8.0\BuildingBlocks.Shared.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\ASUS\Desktop\Proyectos\reto_atlantic\src\building-blocks\BuildingBlocks.Shared\obj\Debug\net8.0\BuildingBlocks.Shared.AssemblyInfoInputs.cache
+C:\Users\ASUS\Desktop\Proyectos\reto_atlantic\src\building-blocks\BuildingBlocks.Shared\obj\Debug\net8.0\BuildingBlocks.Shared.AssemblyInfo.cs
+C:\Users\ASUS\Desktop\Proyectos\reto_atlantic\src\building-blocks\BuildingBlocks.Shared\obj\Debug\net8.0\BuildingBlocks.Shared.csproj.CoreCompileInputs.cache
+C:\Users\ASUS\Desktop\Proyectos\reto_atlantic\src\building-blocks\BuildingBlocks.Shared\obj\Debug\net8.0\BuildingBlocks.Shared.dll
+C:\Users\ASUS\Desktop\Proyectos\reto_atlantic\src\building-blocks\BuildingBlocks.Shared\obj\Debug\net8.0\refint\BuildingBlocks.Shared.dll
+C:\Users\ASUS\Desktop\Proyectos\reto_atlantic\src\building-blocks\BuildingBlocks.Shared\obj\Debug\net8.0\BuildingBlocks.Shared.pdb
+C:\Users\ASUS\Desktop\Proyectos\reto_atlantic\src\building-blocks\BuildingBlocks.Shared\obj\Debug\net8.0\ref\BuildingBlocks.Shared.dll

@@ -1,0 +1,60 @@
+services:
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: "reto2026!"
+    ports:
+      - "1433:1433"
+
+  rabbitmq:
+    image: rabbitmq:3-management
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+
+  event-service-api:
+    image: event-service-api
+    build:
+      context: ..
+      dockerfile: src/services/EventService/EventService.Api/Dockerfile
+    ports:
+      - "8080:8080"
+    environment:
+      ConnectionStrings__DefaultConnection: "Server=sqlserver,1433;Database=EventDb;User Id=sa;Password=reto2026!;TrustServerCertificate=True;"
+      Redis__Configuration: "redis:6379"
+      RabbitMQ__Host: "rabbitmq"
+      Jwt__Key: "DemoKeyThatIsAtLeast32CharactersLong!!"
+    depends_on:
+      - sqlserver
+      - redis
+      - rabbitmq
+
+  notification-worker:
+    image: notification-worker
+    build:
+      context: ..
+      dockerfile: src/services/NotificationService/NotificationService.Worker/Dockerfile
+    environment:
+      ConnectionStrings__NotificationDb: "Server=sqlserver,1433;Database=NotificationDb;User Id=sa;Password=reto2026!;TrustServerCertificate=True;"
+      RabbitMQ__Host: "rabbitmq"
+    depends_on:
+      - sqlserver
+      - rabbitmq
+
+  event-ui:
+    image: event-ui
+    build:
+      context: ..
+      dockerfile: frontend/event-ui/Dockerfile
+      args:
+        VITE_API_URL: "http://localhost:8080"
+    ports:
+      - "3000:80"
+    depends_on:
+      - event-service-api

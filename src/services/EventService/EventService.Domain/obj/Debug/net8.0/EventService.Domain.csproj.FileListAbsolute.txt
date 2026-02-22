@@ -1,0 +1,11 @@
+C:\Users\ASUS\Desktop\Proyectos\reto_atlantic\src\services\EventService\EventService.Domain\bin\Debug\net8.0\EventService.Domain.deps.json
+C:\Users\ASUS\Desktop\Proyectos\reto_atlantic\src\services\EventService\EventService.Domain\bin\Debug\net8.0\EventService.Domain.dll
+C:\Users\ASUS\Desktop\Proyectos\reto_atlantic\src\services\EventService\EventService.Domain\bin\Debug\net8.0\EventService.Domain.pdb
+C:\Users\ASUS\Desktop\Proyectos\reto_atlantic\src\services\EventService\EventService.Domain\obj\Debug\net8.0\EventService.Domain.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\ASUS\Desktop\Proyectos\reto_atlantic\src\services\EventService\EventService.Domain\obj\Debug\net8.0\EventService.Domain.AssemblyInfoInputs.cache
+C:\Users\ASUS\Desktop\Proyectos\reto_atlantic\src\services\EventService\EventService.Domain\obj\Debug\net8.0\EventService.Domain.AssemblyInfo.cs
+C:\Users\ASUS\Desktop\Proyectos\reto_atlantic\src\services\EventService\EventService.Domain\obj\Debug\net8.0\EventService.Domain.csproj.CoreCompileInputs.cache
+C:\Users\ASUS\Desktop\Proyectos\reto_atlantic\src\services\EventService\EventService.Domain\obj\Debug\net8.0\EventService.Domain.dll
+C:\Users\ASUS\Desktop\Proyectos\reto_atlantic\src\services\EventService\EventService.Domain\obj\Debug\net8.0\refint\EventService.Domain.dll
+C:\Users\ASUS\Desktop\Proyectos\reto_atlantic\src\services\EventService\EventService.Domain\obj\Debug\net8.0\EventService.Domain.pdb
+C:\Users\ASUS\Desktop\Proyectos\reto_atlantic\src\services\EventService\EventService.Domain\obj\Debug\net8.0\ref\EventService.Domain.dll

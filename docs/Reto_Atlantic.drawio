@@ -1,0 +1,103 @@
+<mxfile host="app.diagrams.net" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36" version="29.5.1">
+  <diagram name="Event Platform Architecture" id="0k_C6jGzthcGDcbyXfbZ">
+    <mxGraphModel dx="112" dy="1351" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="L9nE1EOo5OX5D_r6oKwd-54" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#CFE2F3;strokeColor=#6D9EEB;strokeWidth=2;fontSize=28;fontStyle=1;align=left;verticalAlign=top;spacingLeft=18;spacingTop=14;" value="&amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp;EVENT PLATFORM" vertex="1">
+          <mxGeometry height="900" width="1680" x="3220.0038461538456" y="380.00076923076927" as="geometry" />
+        </mxCell>
+        <mxCell id="L9nE1EOo5OX5D_r6oKwd-55" parent="L9nE1EOo5OX5D_r6oKwd-54" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D9EAD3;strokeColor=#93C47D;fontSize=13;fontStyle=1;" value="WEB UI&#xa;React + TS + Tailwind" vertex="1">
+          <mxGeometry height="80" width="210" x="30" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="L9nE1EOo5OX5D_r6oKwd-56" parent="L9nE1EOo5OX5D_r6oKwd-54" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#B6D7A8;strokeColor=#38761D;fontSize=13;fontStyle=1;" value="EVENT SERVICE&#xa;ASP.NET Core Web API&#xa;Controllers + MediatR&#xa;JWT (Admin for POST)" vertex="1">
+          <mxGeometry height="120" width="320" x="360" y="140" as="geometry" />
+        </mxCell>
+        <mxCell id="L9nE1EOo5OX5D_r6oKwd-57" parent="L9nE1EOo5OX5D_r6oKwd-54" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EAD1DC;strokeColor=#A64D79;fontSize=11;fontStyle=1;" value="DDD / Clean Architecture&#xa;Domain | Application | Infrastructure" vertex="1">
+          <mxGeometry height="55" width="320" x="360" y="270" as="geometry" />
+        </mxCell>
+        <mxCell id="L9nE1EOo5OX5D_r6oKwd-58" parent="L9nE1EOo5OX5D_r6oKwd-54" style="shape=cylinder;whiteSpace=wrap;html=1;fillColor=#9FC5E8;strokeColor=#3D85C6;fontSize=12;fontStyle=1;" value="SQL Server&#xa;EventDb" vertex="1">
+          <mxGeometry height="110" width="160" x="290" y="520" as="geometry" />
+        </mxCell>
+        <mxCell id="L9nE1EOo5OX5D_r6oKwd-59" parent="L9nE1EOo5OX5D_r6oKwd-54" style="shape=cylinder;whiteSpace=wrap;html=1;fillColor=#F4CCCC;strokeColor=#CC0000;fontSize=12;fontStyle=1;" value="Redis&#xa;Cache (GET /events)&#xa;TTL 60s" vertex="1">
+          <mxGeometry height="110" width="160" x="600" y="520" as="geometry" />
+        </mxCell>
+        <mxCell id="L9nE1EOo5OX5D_r6oKwd-60" parent="L9nE1EOo5OX5D_r6oKwd-54" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFE599;strokeColor=#BF9000;fontSize=11;fontStyle=1;" value="Outbox&lt;br&gt;Persistir mensaje + publish async" vertex="1">
+          <mxGeometry height="55" width="460" x="300" y="650" as="geometry" />
+        </mxCell>
+        <mxCell id="L9nE1EOo5OX5D_r6oKwd-61" parent="L9nE1EOo5OX5D_r6oKwd-54" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;fontSize=14;fontStyle=1;align=center;verticalAlign=middle;rotation=0;" value="MESSAGE BUS&#xa;RabbitMQ" vertex="1">
+          <mxGeometry height="320" width="90" x="820" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="L9nE1EOo5OX5D_r6oKwd-62" parent="L9nE1EOo5OX5D_r6oKwd-54" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;fontSize=11;" value="Exchange: events (topic)&#xa;Queue: notifications.event-created" vertex="1">
+          <mxGeometry height="60" width="250" x="740" y="450" as="geometry" />
+        </mxCell>
+        <mxCell id="L9nE1EOo5OX5D_r6oKwd-63" parent="L9nE1EOo5OX5D_r6oKwd-54" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#B6D7A8;strokeColor=#38761D;fontSize=13;fontStyle=1;" value="NOTIFICATION SERVICE&#xa;.NET Worker&#xa;Consume EventCreated" vertex="1">
+          <mxGeometry height="90" width="320" x="1040" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="L9nE1EOo5OX5D_r6oKwd-64" parent="L9nE1EOo5OX5D_r6oKwd-54" style="shape=cylinder;whiteSpace=wrap;html=1;fillColor=#9FC5E8;strokeColor=#3D85C6;fontSize=12;fontStyle=1;" value="ProcessedMessages&#xa;Idempotency Store&#xa;PK: messageId" vertex="1">
+          <mxGeometry height="110" width="190" x="1120" y="520" as="geometry" />
+        </mxCell>
+        <mxCell id="L9nE1EOo5OX5D_r6oKwd-65" parent="L9nE1EOo5OX5D_r6oKwd-54" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EA9999;strokeColor=#CC0000;fontSize=12;fontStyle=1;" value="Alert / Error Handling&#xa;(log/email mock)" vertex="1">
+          <mxGeometry height="80" width="240" x="1400" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="L9nE1EOo5OX5D_r6oKwd-66" parent="L9nE1EOo5OX5D_r6oKwd-54" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#999999;fontSize=11;" value="Leyenda&#xa;Línea sólida = HTTP (sync)&#xa;Línea punteada = Mensajería (async)&#xa;Cilindro = DB/Cache" vertex="1">
+          <mxGeometry height="90" width="240" x="1380" y="710" as="geometry" />
+        </mxCell>
+        <mxCell id="L9nE1EOo5OX5D_r6oKwd-67" edge="1" parent="L9nE1EOo5OX5D_r6oKwd-54" source="L9nE1EOo5OX5D_r6oKwd-55" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;strokeWidth=2;" target="L9nE1EOo5OX5D_r6oKwd-56">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="L9nE1EOo5OX5D_r6oKwd-68" parent="L9nE1EOo5OX5D_r6oKwd-54" style="shape=ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#6D9EEB;fontStyle=1;" value="1" vertex="1">
+          <mxGeometry height="26" width="26" x="315" y="175" as="geometry" />
+        </mxCell>
+        <mxCell id="L9nE1EOo5OX5D_r6oKwd-69" edge="1" parent="L9nE1EOo5OX5D_r6oKwd-54" source="L9nE1EOo5OX5D_r6oKwd-56" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;strokeWidth=2;" target="L9nE1EOo5OX5D_r6oKwd-58">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="L9nE1EOo5OX5D_r6oKwd-70" parent="L9nE1EOo5OX5D_r6oKwd-54" style="shape=ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#6D9EEB;fontStyle=1;" value="2" vertex="1">
+          <mxGeometry height="26" width="26" x="380" y="467" as="geometry" />
+        </mxCell>
+        <mxCell id="L9nE1EOo5OX5D_r6oKwd-71" edge="1" parent="L9nE1EOo5OX5D_r6oKwd-54" source="L9nE1EOo5OX5D_r6oKwd-56" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;strokeWidth=2;" target="L9nE1EOo5OX5D_r6oKwd-59">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="L9nE1EOo5OX5D_r6oKwd-72" parent="L9nE1EOo5OX5D_r6oKwd-54" style="shape=ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#6D9EEB;fontStyle=1;" value="3" vertex="1">
+          <mxGeometry height="26" width="26" x="635" y="470" as="geometry" />
+        </mxCell>
+        <mxCell id="L9nE1EOo5OX5D_r6oKwd-73" edge="1" parent="L9nE1EOo5OX5D_r6oKwd-54" source="L9nE1EOo5OX5D_r6oKwd-56" style="edgeStyle=orthogonalEdgeStyle;html=1;dashed=1;dashPattern=3 3;endArrow=block;endFill=1;strokeWidth=2;" target="L9nE1EOo5OX5D_r6oKwd-61">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="L9nE1EOo5OX5D_r6oKwd-74" parent="L9nE1EOo5OX5D_r6oKwd-54" style="shape=ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#D6B656;fontStyle=1;" value="4" vertex="1">
+          <mxGeometry height="26" width="26" x="740" y="175" as="geometry" />
+        </mxCell>
+        <mxCell id="L9nE1EOo5OX5D_r6oKwd-75" edge="1" parent="L9nE1EOo5OX5D_r6oKwd-54" source="L9nE1EOo5OX5D_r6oKwd-61" style="edgeStyle=orthogonalEdgeStyle;html=1;dashed=1;dashPattern=3 3;endArrow=block;endFill=1;strokeWidth=2;" target="L9nE1EOo5OX5D_r6oKwd-63">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="L9nE1EOo5OX5D_r6oKwd-76" parent="L9nE1EOo5OX5D_r6oKwd-54" style="shape=ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#D6B656;fontStyle=1;" value="5" vertex="1">
+          <mxGeometry height="26" width="26" x="985" y="195" as="geometry" />
+        </mxCell>
+        <mxCell id="L9nE1EOo5OX5D_r6oKwd-77" edge="1" parent="L9nE1EOo5OX5D_r6oKwd-54" source="L9nE1EOo5OX5D_r6oKwd-63" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;strokeWidth=2;" target="L9nE1EOo5OX5D_r6oKwd-64">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="L9nE1EOo5OX5D_r6oKwd-78" parent="L9nE1EOo5OX5D_r6oKwd-54" style="shape=ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#6D9EEB;fontStyle=1;" value="6" vertex="1">
+          <mxGeometry height="26" width="26" x="1210" y="470" as="geometry" />
+        </mxCell>
+        <mxCell id="L9nE1EOo5OX5D_r6oKwd-79" edge="1" parent="L9nE1EOo5OX5D_r6oKwd-54" source="L9nE1EOo5OX5D_r6oKwd-63" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;strokeWidth=2;" target="L9nE1EOo5OX5D_r6oKwd-65">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="L9nE1EOo5OX5D_r6oKwd-80" parent="L9nE1EOo5OX5D_r6oKwd-54" style="shape=ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#CC0000;fontStyle=1;" value="7" vertex="1">
+          <mxGeometry height="26" width="26" x="1370" y="190" as="geometry" />
+        </mxCell>
+        <mxCell id="L9nE1EOo5OX5D_r6oKwd-81" parent="L9nE1EOo5OX5D_r6oKwd-54" style="text;html=1;strokeColor=none;fillColor=none;fontSize=12;fontStyle=1;align=center;verticalAlign=middle;" value="HTTP REST + JWT" vertex="1">
+          <mxGeometry height="20" width="180" x="220" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="L9nE1EOo5OX5D_r6oKwd-82" parent="L9nE1EOo5OX5D_r6oKwd-54" style="text;html=1;strokeColor=none;fillColor=none;fontSize=12;fontStyle=1;align=center;verticalAlign=middle;" value="Publish EventCreated" vertex="1">
+          <mxGeometry height="20" width="220" x="643" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="L9nE1EOo5OX5D_r6oKwd-83" parent="L9nE1EOo5OX5D_r6oKwd-54" style="text;html=1;strokeColor=none;fillColor=none;fontSize=12;fontStyle=1;align=center;verticalAlign=middle;" value="Consume + Idempotency" vertex="1">
+          <mxGeometry height="20" width="220" x="980" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="L9nE1EOo5OX5D_r6oKwd-84" parent="L9nE1EOo5OX5D_r6oKwd-54" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#999999;fontSize=14;fontStyle=1;" value="CLIENT / USER" vertex="1">
+          <mxGeometry height="60" width="180" x="40" y="161" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
